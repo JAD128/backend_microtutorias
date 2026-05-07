@@ -14,3 +14,6 @@ class Booking(models.Model):
     tutoring = models.ForeignKey("tutoring.TutoringAd", on_delete=models.CASCADE)
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default="PENDING")
     created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.student} - {self.tutoring} ({self.status})"

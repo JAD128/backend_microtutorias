@@ -7,5 +7,8 @@ class TutoringAd(models.Model):
     tutor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     subject = models.ForeignKey("subjects.Subject", on_delete=models.CASCADE)
     description = models.TextField()
-    price_per_hour = models.DecimalField(max_digits=6, decimal_places=2)
+    price_per_hour = models.DecimalField(max_digits=8, decimal_places=2)
     available_date = models.DateTimeField()
+
+    def __str__(self):
+        return f"{self.subject} - {self.tutor}"

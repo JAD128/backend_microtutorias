@@ -1,3 +1,10 @@
-from django.shortcuts import render
+from rest_framework import permissions, viewsets
 
-# Create your views here.
+from .models import Subject
+from .serializers import SubjectSerializer
+
+
+class SubjectViewSet(viewsets.ModelViewSet):
+    queryset = Subject.objects.all().order_by("name")
+    serializer_class = SubjectSerializer
+    permission_classes = [permissions.AllowAny]
